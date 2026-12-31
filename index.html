@@ -1,5 +1,10 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Buat promosi, hitung HPP, dan catat kas usaha makanan dalam satu website.">
+<meta property="og:type" content="website"><meta property="og:title" content="AI UMKM"><meta property="og:description" content="Buat promosi, hitung HPP, dan catat kas usaha makanan dalam satu website.">
+<meta property="og:url" content="https://ai-umkm.testdoang.workers.dev/"><meta property="og:image" content="https://ai-umkm.testdoang.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080d0b">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <title>AI UMKM</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'emerald'}catch{}</script><style>
 :root{color-scheme:dark;--bg:#080d0b;--card:#101814;--soft:#18231d;--ink:#e8f1ec;--mute:#9bb0a4;--line:#ffffff14;--main:#6ee7b7;--main2:#34d399;--on:#052014;--bad:var(--bad);}
 :root[data-theme="forest"]{color-scheme:dark;--bg:#04130c;--card:#0f2a1ccc;--soft:#163524;--ink:#e6f4ea;--mute:#a3c2af;--line:#a7f3d026;--main:#86efac;--main2:#22c55e;--on:#03170b;--bad:#fecaca;}
@@ -80,6 +85,21 @@ header strong{display:flex;align-items:center;gap:.5rem}.logo{width:2rem;height:
 .pintas{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.7rem;margin-block:1rem}
 .pintas button{display:grid;text-align:left;padding:.9rem 1rem;background:var(--card)}.pintas span{font-weight:400;font-size:.8rem;color:var(--mute)}
 #fPromo{scroll-margin-top:8rem}
+.tautan{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin:0}
+footer .tautan a{display:inline;width:auto;height:auto;border:0;background:none;box-shadow:none;font-size:.9rem}
+#tentang a{color:var(--main)}
+::selection{background:var(--main);color:var(--on)}html{scroll-behavior:smooth;scrollbar-color:var(--line) transparent}
+.tunggal{grid-template-columns:1fr!important;text-align:center}.tunggal h1{max-width:20ch;margin-inline:auto}
+.fiturs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem}
+.fitur{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;transition:.2s}
+.fitur:hover{border-color:var(--main);transform:translateY(-3px)}.fitur b{color:var(--main);font-size:1.05rem}.fitur p{margin:.3rem 0 0;color:var(--mute)}
+.langkah{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.8rem;padding:0;list-style:none;counter-reset:l}
+.langkah li{counter-increment:l;background:var(--soft);border-radius:16px;padding:1rem}
+.langkah li::before{content:counter(l);display:grid;place-items:center;width:2rem;height:2rem;margin-bottom:.5rem;border-radius:99px;background:var(--main);color:var(--on);font-weight:800}
+.kartuWa{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-top:1.6rem;padding:1.4rem;border-radius:20px;border:1px solid var(--main);background:color-mix(in srgb,var(--main2) 10%,var(--card))}
+.kartuWa h2{margin:0;font-size:1.25rem}.kartuWa p{margin:.3rem 0 0;color:var(--mute)}
+a.tombolWa{display:inline-block;padding:.8rem 1.4rem;border-radius:12px;background:var(--main);color:var(--on)!important;font-weight:700;text-decoration:none}
+.hak{flex-basis:100%;text-align:center;margin:0;font-size:.8rem;color:var(--mute)}
 </style></head>
 <body>
 <header><strong><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--main2)"/><path d="M6 16h20a10 9 0 0 1-20 0Z" fill="var(--on)"/><path d="M12 12c-2-3 2-3 0-6M18 12c-2-3 2-3 0-6" fill="none" stroke="var(--on)" stroke-width="2" stroke-linecap="round"/></svg>AI UMKM</strong>
@@ -113,10 +133,10 @@ header strong{display:flex;align-items:center;gap:.5rem}.logo{width:2rem;height:
 <button type="button" id="cadang" class="utama">Unduh cadangan</button> <label>Pulihkan dari file cadangan (data sekarang akan diganti)<input type="file" id="pulih" accept=".json,application/json"></label></section>
 <section id="stok" hidden><h1>Stok bahan</h1>
 <details class="panduan" open><summary>Cara pakai</summary><ol><li>Tulis nama bahan, sisa saat ini, dan satuannya (kg, liter, pcs).</li><li>"Ingatkan kalau tinggal" adalah batas minimum. Contoh: beras batas 5 kg.</li><li>Kalau sisa sama atau di bawah batas, muncul "PERLU BELI LAGI".</li><li>Untuk mengubah jumlah, isi lagi dengan nama bahan yang sama.</li></ol></details><form id="fStok"><input name="nama" placeholder="Nama bahan" required maxlength="50"><input name="jumlah" type="number" min="0" step="any" placeholder="Sisa sekarang" required><input name="batas" type="number" min="0" step="any" placeholder="Ingatkan kalau tinggal" required><input name="satuan" placeholder="Satuan (kg, pcs)" required maxlength="12"><button class="utama">Simpan</button></form><div id="hStok"></div></section>
-<section id="mesinai" hidden><h1>Mesin AI</h1>
+<section id="mesinai" hidden><h1>Dashboard Admin</h1>
 <form id="fMasuk"><input type="password" id="sandi" placeholder="Kata sandi admin" aria-label="Kata sandi admin" required><button class="utama">Masuk</button></form><div id="panel" hidden><div id="daftarMesin"></div>
 <button type="button" id="tambah">+ Tambah mesin</button>
-<button type="button" class="utama" id="simpanSemua">Simpan di browser ini</button><p id="pesanAdmin" role="status"></p></div></section>
+<button type="button" class="utama" id="simpanSemua">Simpan di browser ini</button><p id="pesanAdmin" role="status"></p><h2 class="pemisah">Info website</h2><p class="sub">Medsos yang dikosongkan akan disembunyikan. Teks yang dikosongkan kembali ke bawaan.</p><form id="fSitus"><label>Nomor WhatsApp<input name="wa" inputmode="tel" maxlength="20"></label><label>Link X<input name="x" type="url"></label><label>Link Instagram<input name="ig" type="url"></label><label>Link TikTok<input name="tiktok" type="url"></label><label>Judul halaman Tentang<textarea name="judul"></textarea></label><label>Pembuka Tentang<textarea name="pembuka"></textarea></label><label>Fitur (satu per baris: Nama | penjelasan)<textarea name="fitur"></textarea></label><label>Cara kerja (satu langkah per baris)<textarea name="langkah"></textarea></label><label>FAQ (baris pertama pertanyaan, lalu jawaban; pisahkan dengan baris kosong)<textarea name="faq"></textarea></label><label>Privasi dan syarat (awali judul bagian dengan #)<textarea name="privasi"></textarea></label><button class="utama">Simpan info website</button><p id="pesanSitus" class="status" role="status"></p></form></div></section>
 <section id="milik" hidden><h1>Mesin AI</h1>
 <p class="privasi">Key tersimpan di browser ini tanpa enkripsi. Key dikirim ke penyedia AI saat dipakai, bisa lewat server milik pengelola website.</p>
 <div class="pilihMesin" role="group" aria-label="Pilih mesin AI"><button type="button" id="pBawaan" class="aktif" aria-pressed="true">Mesin AI bawaan</button><button type="button" id="pSendiri" aria-pressed="false">Mesin AI sendiri</button></div>
@@ -125,7 +145,10 @@ header strong{display:flex;align-items:center;gap:.5rem}.logo{width:2rem;height:
 <form id="fMilik"><select id="mJenis" aria-label="Jenis mesin"></select><input id="mKey" type="password" placeholder="API key" aria-label="API key" autocomplete="off" required><button class="utama">Hubungkan</button>
 <select id="mModel" aria-label="Model" hidden></select><button type="button" class="utama" id="mPakai" hidden>Pakai model ini</button></form>
 <button type="button" id="mHapus">Hapus key tersimpan</button></div><p id="mStatus" class="status" role="status">Sedang memakai mesin AI bawaan. Kamu tidak perlu API key.</p></section>
-</main><footer><a href="https://x.com/Rohman91919" aria-label="X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.63 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93ZM17.61 20.64h2.04L6.49 3.24H4.3Z"/></svg></a><a href="https://www.instagram.com/telur_gulung3nakkok?hvrq=azRhbm04Nnk3bno=" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.6" cy="6.4" r="1.4"/></svg></a><a href="https://www.tiktok.com/@dumdummonap" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03a10 10 0 0 1-4.2-.97c-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75a7.6 7.6 0 0 1-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21a7.4 7.4 0 0 1-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71l-.01-1.49a7.5 7.5 0 0 1 2.58-4.96 7.6 7.6 0 0 1 6.15-1.72c.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37a3.5 3.5 0 0 0-1.36 1.75c-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87a3.4 3.4 0 0 0 2.77-1.61c.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a></footer><script>
+<section id="tentang" hidden><div class="hero tunggal"><div><h1>Teman usaha kuliner, dari promosi sampai catatan kas</h1><p>AI UMKM dibuat supaya pemilik usaha makanan dan minuman bisa mengurus jualan dengan lebih mudah, cukup dari HP.</p></div></div>
+<h2 class="pemisah">Yang bisa kamu lakukan</h2><div class="fiturs"><article class="fitur"><b>Promosi</b><p>Caption, pesan WhatsApp, dan ide video dari data produkmu.</p></article><article class="fitur"><b>HPP</b><p>Hitung modal per porsi dan saran harga jual.</p></article><article class="fitur"><b>Buku Kas dan Stok</b><p>Catat uang harian dan pantau bahan yang menipis.</p></article><article class="fitur"><b>UMKM AI</b><p>Tanya ide dan strategi, atau beri tugas hitungan.</p></article></div>
+<h2 class="pemisah">Cara kerjanya</h2><ol class="langkah"><li>Isi data produk dan harga.</li><li>Buat promosi, lalu periksa hasilnya.</li><li>Salin dan bagikan ke pelangganmu.</li></ol>
+<div class="kartuWa"><div><h2>Ada pertanyaan atau saran?</h2></div><a class="tombolWa" href="https://wa.me/6285702845908?text=Halo%2C%20saya%20mau%20bertanya%20soal%20AI%20UMKM" target="_blank" rel="noopener noreferrer">Chat via WhatsApp</a></div></section><section id="faq" hidden><h1>Tanya jawab</h1><details class="panduan"><summary>Apakah harus punya API key?</summary><p>Tidak, selama mesin AI bawaan sedang aktif. Kuotanya terbatas per hari. Kamu juga bisa memakai key sendiri di menu Mesin AI.</p></details><details class="panduan"><summary>Data kas dan stok disimpan di mana?</summary><p>Di browser perangkatmu. Unduh cadangan secara rutin lewat menu Buku Kas.</p></details><details class="panduan"><summary>Apakah hasil AI pasti benar?</summary><p>Tidak. Periksa harga, promo, dan klaim sebelum dibagikan.</p></details><details class="panduan"><summary>Bisa dipasang di HP?</summary><p>Di Chrome Android, buka menu titik tiga lalu pilih Tambahkan ke layar utama. Di Safari iPhone, pilih Bagikan lalu Tambah ke Layar Utama.</p></details><details class="panduan"><summary>Kenapa berita kosong?</summary><p>Sumber berita sedang tidak bisa dihubungi atau tidak ada judul yang cocok dengan kategori itu.</p></details></section><section id="privasi" hidden><h1>Privasi dan syarat pakai</h1><h3>Data di perangkatmu</h3><p>Buku kas, stok, riwayat, tema, dan API key milikmu disimpan di browser tanpa enkripsi. Menghapus data browser akan menghapusnya.</p><h3>Data yang keluar dari perangkat</h3><p>Isian promosi dan percakapan dikirim lewat server website ini (Cloudflare) ke penyedia AI yang dipakai. Key milikmu ikut lewat server ini saat dipakai, dan tidak disimpan di server. Alamat IP dipakai untuk membatasi penyalahgunaan, dan server mencatat log teknis. Berita diambil lewat rss2json, font dari Google Fonts; keduanya bisa melihat alamat IP-mu.</p><h3>Syarat pakai</h3><p>Layanan diberikan apa adanya, tanpa jaminan selalu tersedia atau hasil selalu benar. Jangan memasukkan data rahasia atau data pribadi orang lain, dan jangan dipakai untuk hal yang melanggar hukum.</p></section></main><footer><p class="tautan"><a href="#tentang" data-hal="tentang">Tentang</a><a href="#faq" data-hal="faq">FAQ</a><a href="#privasi" data-hal="privasi">Privasi & Syarat</a></p><a href="https://wa.me/6285702845908?text=Halo%2C%20saya%20mau%20bertanya%20soal%20AI%20UMKM" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6Z"/><path d="M8.6 7.6c.4-.4 1.1-.4 1.4.1l1 2.2-.8 1c.8 1.6 1.9 2.7 3.5 3.4l.9-.9 2.1 1c.3 1.5-1 2.6-2.4 2.4-3.4-.5-6.4-3.6-6.6-6.8 0-1 .4-1.9.9-2.4Z"/></svg></a><a href="https://x.com/Rohman91919" aria-label="X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.63 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93ZM17.61 20.64h2.04L6.49 3.24H4.3Z"/></svg></a><a href="https://www.instagram.com/telur_gulung3nakkok?hvrq=azRhbm04Nnk3bno=" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.6" cy="6.4" r="1.4"/></svg></a><a href="https://www.tiktok.com/@dumdummonap" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03a10 10 0 0 1-4.2-.97c-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75a7.6 7.6 0 0 1-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21a7.4 7.4 0 0 1-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71l-.01-1.49a7.5 7.5 0 0 1 2.58-4.96 7.6 7.6 0 0 1 6.15-1.72c.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37a3.5 3.5 0 0 0-1.36 1.75c-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87a3.4 3.4 0 0 0 2.77-1.61c.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg></a><p class="hak">© <span id="tahun"></span> AI UMKM</p></footer><script>
 // MODE LOKAL: server dijalankan di browser ini. Sandi admin hanya kunci layar.
 const serverLokal = (() => {
 const P = {
@@ -251,6 +274,13 @@ async function admin(env, d) {
     await env.DATA.put('mesin', JSON.stringify(baru));
     return samar(baru);
   }
+  if (d.aksi === 'situs') {
+    const s = d.situs || {}, teks = (v, n) => String(v || '').slice(0, n), link = v => (/^https:\/\/\S+$/.test(v) ? teks(v, 300) : '');
+    const hasilSitus = { judul: teks(s.judul, 150), pembuka: teks(s.pembuka, 600), fitur: teks(s.fitur, 1500), langkah: teks(s.langkah, 1000), faq: teks(s.faq, 6000), privasi: teks(s.privasi, 8000),
+      wa: teks(s.wa, 20).replace(/\D/g, '').replace(/^0/, '62'), x: link(s.x), ig: link(s.ig), tiktok: link(s.tiktok) };
+    await env.DATA.put('situs', JSON.stringify(hasilSitus));
+    return hasilSitus;
+  }
   const m = lengkapi(d.m || {});
   if (!m.key) throw new Error('Isi API key dulu.');
   return cek(d.aksi, m, d.model);
@@ -261,6 +291,7 @@ return {
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     try {
       if (url.pathname === '/api/news') return json(await berita(url.searchParams.get('k')));
+      if (url.pathname === '/api/situs') return json((await env.DATA.get('situs', 'json')) || {});
       if (req.method !== 'POST') return json({ error: 'Metode salah.' }, 405);
       const isAdmin = url.pathname === '/api/admin';
       const pembatas = isAdmin ? env.ADMIN_LIMITER : env.LIMITER;
@@ -722,4 +753,65 @@ $('contoh').onclick = () => {
   keForm();
 };
 document.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => { document.querySelector('header nav [data-tab="' + b.dataset.ke + '"]').click(); scrollTo(0, 0); });
+function bukaHalaman() {
+  const s = ['tentang', 'faq', 'privasi'].includes(location.hash.slice(1)) && $(location.hash.slice(1));
+  if (!s) return;
+  document.querySelectorAll('main > section').forEach(x => (x.hidden = x !== s));
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('aktif'));
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', bukaHalaman);
+document.querySelectorAll('[data-hal]').forEach(a => a.onclick = () => setTimeout(bukaHalaman));
+bukaHalaman();
+$('tahun').textContent = new Date().getFullYear();
+const satu = q => document.querySelector(q);
+const medsos = { x: 'X', ig: 'Instagram', tiktok: 'TikTok' };
+const situsAwal = {
+  judul: satu('#tentang .hero h1').textContent,
+  pembuka: satu('#tentang .hero p').textContent,
+  fitur: [...document.querySelectorAll('#tentang .fitur')].map(a => a.querySelector('b').textContent + ' | ' + a.querySelector('p').textContent).join('\n'),
+  langkah: [...document.querySelectorAll('#tentang .langkah li')].map(x => x.textContent).join('\n'),
+  faq: [...document.querySelectorAll('#faq details')].map(d => d.querySelector('summary').textContent + '\n' + d.querySelector('p').textContent).join('\n\n'),
+  privasi: [...$('privasi').children].slice(1).map(x => (x.tagName === 'H3' ? '# ' : '') + x.textContent).join('\n'),
+  wa: '6285702845908',
+  ...Object.fromEntries(Object.entries(medsos).map(([k, label]) => [k, satu('footer a[aria-label="' + label + '"]').href]))
+};
+const barisIsi = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+function pasangSitus(s) {
+  satu('#tentang .hero h1').textContent = s.judul;
+  satu('#tentang .hero p').textContent = s.pembuka;
+  satu('#tentang .fiturs').replaceChildren(...barisIsi(s.fitur).map(l => {
+    const [nama, ...ket] = l.split('|'), a = el('article', '', 'fitur');
+    a.append(el('b', nama.trim()), el('p', ket.join('|').trim())); return a;
+  }));
+  satu('#tentang .langkah').replaceChildren(...barisIsi(s.langkah).map(l => el('li', l)));
+  $('faq').replaceChildren($('faq').querySelector('h1'), ...s.faq.split(/\n\s*\n/).filter(x => x.trim()).map(blok => {
+    const [tanya, ...jawab] = blok.trim().split('\n'), d = el('details', '', 'panduan');
+    d.append(el('summary', tanya), el('p', jawab.join('\n'))); return d;
+  }));
+  $('privasi').replaceChildren($('privasi').querySelector('h1'), ...barisIsi(s.privasi).map(l => l.startsWith('#') ? el('h3', l.replace(/^#+\s*/, '')) : el('p', l)));
+  const wa = 'https://wa.me/' + s.wa + '?text=' + encodeURIComponent('Halo, saya mau bertanya soal AI UMKM');
+  satu('footer a[aria-label="WhatsApp"]').href = wa; satu('footer a[aria-label="WhatsApp"]').hidden = !s.wa;
+  satu('.tombolWa').href = wa; satu('.kartuWa').hidden = !s.wa;
+  for (const [k, label] of Object.entries(medsos)) {
+    const a = satu('footer a[aria-label="' + label + '"]');
+    a.hidden = !s[k]; if (s[k]) a.href = s[k];
+  }
+}
+function terapkanSitus(tersimpan) {
+  const s = { ...situsAwal, ...tersimpan };
+  for (const k of ['judul', 'pembuka', 'fitur', 'langkah', 'faq', 'privasi']) s[k] ||= situsAwal[k];
+  pasangSitus(s);
+  for (const [k, v] of Object.entries(s)) if ($('fSitus').elements[k]) $('fSitus').elements[k].value = v;
+}
+terapkanSitus({});
+fetch('/api/situs').then(r => (r.ok ? r.json() : {})).then(terapkanSitus).catch(() => {});
+$('fSitus').onsubmit = async e => {
+  e.preventDefault();
+  $('pesanSitus').textContent = 'Menyimpan...';
+  try {
+    terapkanSitus(await admin({ aksi: 'situs', situs: Object.fromEntries(new FormData(e.target)) }));
+    $('pesanSitus').textContent = '✅ Info website tersimpan.';
+  } catch (err) { $('pesanSitus').textContent = '❌ ' + err.message; }
+};
 </script></body></html>
